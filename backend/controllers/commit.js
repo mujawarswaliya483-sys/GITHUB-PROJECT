@@ -1,6 +1,7 @@
 const fs = require("fs").promises;
 const path = require("path");
 const {v4: uuidv4} = require("uuid");
+//heps to create a unique id
 
 async function commitRepo(message){
     const repoPath = path.resolve(process.cwd(),".apnaGit");
@@ -19,6 +20,10 @@ async function commitRepo(message){
                 path.join(commitDir,file)
             );
         }
+        //we are creating a new file hence writefile
+       await fs.writeFile(path.join(commitDir,"commit.json"),JSON.stringify({message, date:new Date().toISOString()}));
+       //stringify helps us to convert javascript to json. here javascript object get converted into json
+       console.log(`commit ${commitID} created with message: ${message}`);
     }catch(err){
         console.err("error:",err);
     }
