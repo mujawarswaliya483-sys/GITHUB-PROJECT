@@ -1,4 +1,5 @@
-async function pullRepo(){
-    console.log("pull cd called");
+async function pullRepo()
+{
+    
 }
 module.exports = {pullRepo};
